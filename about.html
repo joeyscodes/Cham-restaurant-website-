@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Cham Restaurant — The story, team and values behind Santa Maria's finest coastal dining destination in Cape Verde." />
+  <title>About | Cham Restaurant · Santa Maria, Cape Verde</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>" />
+  <style>
+    .about-hero-full{height:100vh;min-height:680px;position:relative;display:flex;align-items:flex-end;overflow:hidden;}
+    .ahf-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1920&q=85') center/cover no-repeat;transform:scale(1.08);transition:transform 10s ease;}
+    .ahf-bg.loaded{transform:scale(1);}
+    .ahf-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,13,26,1) 0%,rgba(6,13,26,0.72) 40%,rgba(6,13,26,0.3) 100%),linear-gradient(120deg,rgba(200,98,26,0.1) 0%,transparent 60%);}
+    .ahf-content{position:relative;z-index:2;padding:0 8% 6rem;max-width:850px;}
+    .ahf-content .ahf-script{font-family:var(--font-script);font-size:clamp(1.8rem,3vw,2.8rem);color:var(--champ);opacity:0.85;display:block;margin-bottom:0.3rem;animation:fadeUp 0.9s 0.3s ease both;}
+    .ahf-content h1{font-family:var(--font-display);font-size:clamp(3.5rem,8vw,8rem);font-weight:900;color:var(--cream);line-height:0.95;letter-spacing:-1px;margin-bottom:2rem;animation:fadeUp 1s 0.5s ease both;}
+    .ahf-content h1 em{color:var(--champ);font-style:italic;font-weight:400;}
+    .ahf-content p{font-size:1rem;color:rgba(194,216,232,0.6);line-height:1.9;font-weight:300;max-width:520px;animation:fadeUp 0.9s 0.7s ease both;}
+    .story-layout{padding:9rem 8%;display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center;}
+    .story-imagery{position:relative;}
+    .si-main{width:100%;height:580px;object-fit:cover;border-radius:var(--radius-xl);display:block;filter:brightness(0.82);}
+    .si-float{position:absolute;bottom:-3rem;right:-2.5rem;width:52%;height:250px;object-fit:cover;border-radius:var(--radius-lg);border:4px solid var(--navy);box-shadow:var(--shadow-lg);filter:brightness(0.85);}
+    .si-badge{position:absolute;top:2.5rem;right:-2rem;background:var(--champ);color:var(--navy);padding:1.5rem 2rem;border-radius:var(--radius-lg);text-align:center;box-shadow:var(--shadow-champ);z-index:2;}
+    .si-badge .by{font-family:var(--font-display);font-size:2.5rem;font-weight:900;display:block;line-height:1;}
+    .si-badge .bl{font-size:0.58rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-top:0.25rem;display:block;}
+    .story-imagery::before{content:'';position:absolute;top:-1.5rem;left:-1.5rem;width:55%;height:55%;border:1px solid var(--champ-border);border-radius:var(--radius-xl);z-index:-1;pointer-events:none;}
+    .story-copy p{font-size:0.92rem;color:var(--text-muted);line-height:1.95;margin-bottom:1.2rem;font-weight:300;}
+    .story-copy .lead{font-family:var(--font-display);font-size:1.15rem;font-style:italic;font-weight:400;color:var(--text-light);border-left:3px solid var(--champ);padding-left:1.5rem;line-height:1.65;margin-bottom:1.5rem;}
+    .story-stats{display:flex;gap:2.5rem;flex-wrap:wrap;margin-top:2.5rem;padding-top:2.5rem;border-top:1px solid rgba(212,168,75,0.1);}
+    .ss-n{font-family:var(--font-display);font-size:3rem;font-weight:900;color:var(--champ);display:block;line-height:1;}
+    .ss-l{font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-top:0.3rem;display:block;}
+    .vals-bento-section{padding:9rem 8%;background:var(--navy-deep);position:relative;overflow:hidden;}
+    .vals-bento-section::before{content:'CHAM';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--font-display);font-size:22rem;font-weight:900;color:rgba(212,168,75,0.025);pointer-events:none;white-space:nowrap;}
+    .vb-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:5rem;flex-wrap:wrap;gap:2rem;position:relative;z-index:1;}
+    .vb-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:1.5rem;position:relative;z-index:1;}
+    .vb-card{background:var(--navy-card);border:1px solid rgba(212,168,75,0.07);border-radius:var(--radius-xl);padding:2.5rem;transition:var(--transition);position:relative;overflow:hidden;}
+    .vb-card:first-child{grid-row:1/3;}
+    .vb-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--champ),var(--amber),transparent);opacity:0;transition:opacity 0.4s ease;}
+    .vb-card:hover::before{opacity:1;}
+    .vb-card:hover{border-color:var(--champ-border);transform:translateY(-6px);box-shadow:var(--shadow-md);}
+    .vb-ico{font-size:2.5rem;display:block;margin-bottom:1.5rem;}
+    .vb-bnum{font-family:var(--font-display);font-size:5rem;font-weight:900;color:rgba(212,168,75,0.07);line-height:1;position:absolute;top:1.5rem;right:2rem;}
+    .vb-card h3{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--cream);margin-bottom:0.8rem;letter-spacing:0.3px;}
+    .vb-card p{font-size:0.85rem;color:var(--text-dim);line-height:1.8;font-weight:300;}
+    .fq-section{height:65vh;min-height:480px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+    .fq-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&q=80') center/cover no-repeat;transform:scale(1.04);}
+    .fq-ov{position:absolute;inset:0;background:rgba(6,13,26,0.88);}
+    .fq-ov::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(200,98,26,0.1) 0%,transparent 65%);}
+    .fq-inner{position:relative;z-index:2;max-width:820px;padding:0 8%;}
+    .fq-mark{font-family:var(--font-display);font-size:8rem;color:rgba(212,168,75,0.12);line-height:0.5;display:block;margin-bottom:1rem;}
+    .fq-text{font-family:var(--font-display);font-size:clamp(1.6rem,3.5vw,2.8rem);font-weight:400;color:var(--cream);font-style:italic;line-height:1.4;letter-spacing:0.5px;margin-bottom:2rem;}
+    .fq-text em{color:var(--champ);}
+    .fq-attr{font-size:0.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--text-dim);}
+    .fq-attr span{color:var(--champ);}
+    .team-page-section{padding:9rem 8%;background:var(--navy-mid);}
+    .team-intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-bottom:5rem;}
+    .team-intro-img{width:100%;height:420px;object-fit:cover;border-radius:var(--radius-xl);filter:brightness(0.8);}
+    .team-cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;}
+    .tcard{background:var(--navy-card);border:1px solid rgba(212,168,75,0.07);border-radius:var(--radius-lg);overflow:hidden;transition:var(--transition);}
+    .tcard:hover{border-color:var(--champ-border);transform:translateY(-10px);box-shadow:var(--shadow-md);}
+    .tcard-img-wrap{position:relative;height:280px;overflow:hidden;}
+    .tcard-img{width:100%;height:100%;object-fit:cover;object-position:top;filter:brightness(0.72) saturate(0.8);transition:filter 0.5s ease,transform 0.6s ease;}
+    .tcard:hover .tcard-img{filter:brightness(0.88) saturate(1.05);transform:scale(1.06);}
+    .tcard-bar{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--champ),var(--amber));transform:scaleX(0);transition:transform 0.4s ease;transform-origin:left;}
+    .tcard:hover .tcard-bar{transform:scaleX(1);}
+    .tcard-body{padding:1.5rem;}
+    .tcard-body h3{font-family:var(--font-display);font-size:1.15rem;font-weight:700;color:var(--cream);margin-bottom:0.2rem;letter-spacing:0.3px;}
+    .tcard-role{font-size:0.62rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--champ);font-weight:700;display:block;margin-bottom:0.7rem;}
+    .tcard-body p{font-size:0.78rem;color:var(--text-dim);line-height:1.65;font-weight:300;}
+    .tcard-spec{font-size:0.7rem;color:var(--amber-light);margin-top:0.7rem;display:flex;align-items:center;gap:0.3rem;font-style:italic;font-weight:300;}
+    .tl-section{padding:9rem 8%;background:var(--navy);}
+    .tl-grid{position:relative;margin-top:5rem;}
+    .tl-grid::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--champ),rgba(212,168,75,0.1));transform:translateX(-50%);}
+    .tl-item{display:grid;grid-template-columns:1fr 60px 1fr;align-items:start;margin-bottom:4rem;position:relative;}
+    .tl-item:last-child{margin-bottom:0;}
+    .tl-left{text-align:right;padding-right:3rem;padding-top:0.3rem;}
+    .tl-right{padding-left:3rem;padding-top:0.3rem;}
+    .tl-dot-wrap{display:flex;justify-content:center;padding-top:0.2rem;position:relative;z-index:1;}
+    .tl-dot{width:20px;height:20px;border-radius:50%;background:var(--champ);border:4px solid var(--navy);box-shadow:0 0 0 3px rgba(212,168,75,0.25);flex-shrink:0;}
+    .tl-dot.amber{background:var(--amber);box-shadow:0 0 0 3px rgba(200,98,26,0.25);}
+    .tl-year{font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--champ);margin-bottom:0.4rem;font-weight:700;}
+    .tl-title{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--cream);margin-bottom:0.5rem;letter-spacing:0.3px;}
+    .tl-text{font-size:0.84rem;color:var(--text-dim);line-height:1.75;font-weight:300;}
+    .promise-section{padding:9rem 8%;display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;background:var(--navy-mid);}
+    .promise-img-wrap{position:relative;}
+    .promise-img{width:100%;height:520px;object-fit:cover;border-radius:var(--radius-xl);filter:brightness(0.78);}
+    .promise-img-wrap::after{content:'';position:absolute;inset:0;border-radius:var(--radius-xl);background:linear-gradient(135deg,rgba(200,98,26,0.12) 0%,transparent 60%);}
+    .promise-list{display:flex;flex-direction:column;gap:1.5rem;margin-top:2.5rem;}
+    .pi-item{display:flex;align-items:flex-start;gap:1.2rem;}
+    .pi-check{width:30px;height:30px;border-radius:50%;background:var(--champ-glow);border:1px solid var(--champ-border);display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:var(--champ);flex-shrink:0;margin-top:0.1rem;transition:var(--transition-fast);}
+    .pi-item:hover .pi-check{background:var(--champ);color:var(--navy);}
+    .pi-item h4{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--cream);margin-bottom:0.25rem;letter-spacing:0.3px;}
+    .pi-item p{font-size:0.82rem;color:var(--text-dim);line-height:1.65;font-weight:300;}
+    .awards-section{padding:8rem 8%;background:var(--navy-deep);text-align:center;}
+    .awards-flex{display:flex;align-items:stretch;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-top:4rem;}
+    .award-tile{flex:1;min-width:160px;max-width:200px;padding:2.5rem 1.5rem;background:var(--navy-card);border:1px solid rgba(212,168,75,0.08);border-radius:var(--radius-lg);text-align:center;transition:var(--transition);}
+    .award-tile:hover{border-color:var(--champ-border);transform:translateY(-8px);box-shadow:var(--shadow-sm);}
+    .at-ico{font-size:2.5rem;display:block;margin-bottom:1rem;}
+    .award-tile h4{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--champ);margin-bottom:0.3rem;letter-spacing:0.3px;}
+    .award-tile p{font-size:0.68rem;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;font-weight:300;}
+    @media(max-width:1200px){.team-cards-grid{grid-template-columns:repeat(2,1fr);}.vb-grid{grid-template-columns:1fr 1fr;}.vb-card:first-child{grid-row:auto;}}
+    @media(max-width:1024px){.story-layout,.promise-section{grid-template-columns:1fr;gap:4rem;}.si-float{display:none;}.si-main{height:420px;}.si-badge{right:1rem;}.team-intro-grid{grid-template-columns:1fr;gap:3rem;}.tl-grid::before{left:20px;}.tl-item{grid-template-columns:1fr;padding-left:3rem;position:relative;}.tl-left{text-align:left;padding-right:0;}.tl-right{padding-left:0;}.tl-dot-wrap{position:absolute;left:0;top:0.2rem;}}
+    @media(max-width:768px){.story-layout,.team-page-section,.tl-section,.vals-bento-section,.awards-section,.promise-section{padding:5rem 5%;}.vb-grid{grid-template-columns:1fr;}.team-cards-grid{grid-template-columns:1fr 1fr;}.ahf-content{padding:0 5% 4rem;}.story-stats{flex-wrap:wrap;gap:1.5rem;}}
+    @media(max-width:480px){.team-cards-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+  <div class="loader" id="loader">
+    <div class="loader-brand"><span class="name">CHAM</span><span class="tagline">Our Story</span></div>
+    <div class="loader-track"><div class="loader-fill"></div></div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-main">CHAM</span>
+      <span class="logo-accent">Santa Maria, Cape Verde</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="reservation.html">Reservations</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="reservation.html" class="nav-reserve">Book a Table</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a><a href="menu.html">Menu</a><a href="about.html">About</a>
+    <a href="reservation.html">Reservations</a><a href="contact.html">Contact</a>
+    <a href="reservation.html" class="btn-champ" style="margin-top:1.5rem;">Book a Table</a>
+  </div>
+
+  <!-- CINEMATIC HERO -->
+  <section class="about-hero-full">
+    <div class="ahf-bg" id="ahf-bg"></div>
+    <div class="ahf-overlay"></div>
+    <div class="ahf-content">
+      <span class="ahf-script">The Cham Story</span>
+      <h1>Passion<br>Meets the <em>Ocean</em></h1>
+      <p>A restaurant born from love — for the sea, for Cape Verde and for the extraordinary flavours that this island offers to those who truly taste them.</p>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story-layout">
+    <div class="story-imagery reveal-left">
+      <img class="si-main" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80" alt="Cham interior" />
+      <img class="si-float" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Cham dish" />
+      <div class="si-badge"><span class="by">2013</span><span class="bl">Established</span></div>
+    </div>
+    <div class="story-copy reveal-right">
+      <span class="script-label">Who We Are</span>
+      <span class="section-tag">Our Story</span>
+      <h2 class="section-title">Born on the<br>Shores of <em>Sal</em></h2>
+      <div class="champ-bar"></div>
+      <p class="lead">"Cham was never just a restaurant. From the very first day, it was a home — a place where Cape Verde's story could be told through food, warmth and genuine love."</p>
+      <p>Cham opened its doors in 2013 on the sun-drenched R. das Salinas in Santa Maria, with a vision that was equal parts ambitious and heartfelt — to create a dining destination on Sal island that was worthy of the island itself. Bold, beautiful and unmistakably Cape Verde.</p>
+      <p>From day one, our approach was simple: use the finest ingredients from the Atlantic ocean and Cape Verde's rich earth, cook them with honesty and craft, and serve them in an atmosphere that makes every guest feel like family.</p>
+      <p>More than a decade later, that philosophy remains unchanged. Over 6,000 happy guests, 50+ seasonal menu creations and 12 years of memories on R. das Salinas — and we are just getting started.</p>
+      <div class="story-stats">
+        <div><span class="ss-n" data-target="6000" data-suffix="+">0+</span><span class="ss-l">Happy Guests</span></div>
+        <div><span class="ss-n" data-target="12" data-suffix="+">0+</span><span class="ss-l">Years on Sal</span></div>
+        <div><span class="ss-n" data-target="50" data-suffix="+">0+</span><span class="ss-l">Menu Creations</span></div>
+      </div>
+      <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:3rem;">
+        <a href="menu.html" class="btn-champ">Explore Our Menu</a>
+        <a href="reservation.html" class="btn-outline-champ">Reserve a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES BENTO -->
+  <section class="vals-bento-section">
+    <div class="vb-header reveal">
+      <div>
+        <span class="script-label">What Defines Us</span>
+        <span class="section-tag">Our Values</span>
+        <h2 class="section-title">Five Principles,<br>One <em>Philosophy</em></h2>
+        <div class="champ-bar"></div>
+      </div>
+    </div>
+    <div class="vb-grid stagger">
+      <div class="vb-card"><span class="vb-bnum">01</span><span class="vb-ico">&#127843;</span><h3>The Ocean Comes First</h3><p>Cape Verde's Atlantic waters are our larder. Every morning our team selects the finest line-caught fish and seafood directly from local fishermen — fresher than anything you can find anywhere else on Sal island.</p></div>
+      <div class="vb-card"><span class="vb-bnum">02</span><span class="vb-ico">&#127981;</span><h3>Local at Heart</h3><p>Cham is a Cape Verde restaurant, through and through. We buy local, employ local and celebrate the island that made us — every decision puts Sal first.</p></div>
+      <div class="vb-card"><span class="vb-bnum">03</span><span class="vb-ico">&#10084;</span><h3>Hospitality is Everything</h3><p>The warmth and generosity of Cape Verdean culture runs through everything we do. When you sit at our table, you are family — and we treat you as such, every time.</p></div>
+      <div class="vb-card"><span class="vb-bnum">04</span><span class="vb-ico">&#127869;</span><h3>Craft in Every Dish</h3><p>We never rush. We never compromise. Every plate that leaves our kitchen represents the best of what our team can create — and they never stop trying to make it better.</p></div>
+      <div class="vb-card"><span class="vb-bnum">05</span><span class="vb-ico">&#127775;</span><h3>Moments that Last</h3><p>A great meal is about more than food. It is the laughter, the sunset and the memory. Cham exists to create those moments — for every guest, at every table.</p></div>
+    </div>
+  </section>
+
+  <!-- FULL BLEED QUOTE -->
+  <section class="fq-section">
+    <div class="fq-bg"></div>
+    <div class="fq-ov"></div>
+    <div class="fq-inner reveal">
+      <span class="fq-mark">"</span>
+      <p class="fq-text">The sea feeds us, the island inspires us<br>and our guests give us a reason to <em>never stop improving.</em></p>
+      <p class="fq-attr">— <span>Head Chef &amp; Founder</span>, Cham Restaurant</p>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team-page-section">
+    <div class="team-intro-grid">
+      <div class="reveal-left">
+        <img class="team-intro-img" src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=900&q=80" alt="Cham team" />
+      </div>
+      <div class="reveal-right">
+        <span class="script-label">The People Behind the Plate</span>
+        <span class="section-tag">Our Team</span>
+        <h2 class="section-title">Meet the <em>Heart</em><br>of Cham</h2>
+        <div class="champ-bar"></div>
+        <p class="section-subtitle">Our kitchen and service team are chosen not just for talent — but for their passion, warmth and pride in everything Cham stands for.</p>
+      </div>
+    </div>
+    <div class="team-cards-grid stagger">
+      <div class="tcard">
+        <div class="tcard-img-wrap"><img class="tcard-img" src="https://images.unsplash.com/photo-1583394293214-0d73bce3c2d9?w=500&q=80" alt="Diogo" /><div class="tcard-bar"></div></div>
+        <div class="tcard-body"><h3>Diogo Ferreira</h3><span class="tcard-role">Head Chef &amp; Co-Founder</span><p>Born in Fogo, trained in Lisbon and in love with Sal — Diogo's cooking is deeply rooted in Cape Verde's flavours with a classical European technique that transforms every ingredient.</p><div class="tcard-spec">&#127843; Atlantic seafood &amp; grills</div></div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-img-wrap"><img class="tcard-img" src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=500&q=80" alt="Ines" /><div class="tcard-bar"></div></div>
+        <div class="tcard-body"><h3>Inês Monteiro</h3><span class="tcard-role">Sous Chef</span><p>Santa Maria-born and classically trained, Inês brings a unique intimacy with Sal's local produce to every menu she helps craft — seasonal, bold and beautifully executed.</p><div class="tcard-spec">&#127807; Seasonal menus &amp; pasta</div></div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-img-wrap"><img class="tcard-img" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=500&q=80" alt="Andre" /><div class="tcard-bar"></div></div>
+        <div class="tcard-body"><h3>André Costa</h3><span class="tcard-role">Pastry Chef</span><p>André trained at one of Porto's finest pâtisseries before making Sal his home. His desserts are the final note of every Cham experience — and they are unforgettable.</p><div class="tcard-spec">&#127856; Artisan desserts &amp; gelato</div></div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-img-wrap"><img class="tcard-img" src="https://images.unsplash.com/photo-1546961342-ea5f62d5a27b?w=500&q=80" alt="Lara" /><div class="tcard-bar"></div></div>
+        <div class="tcard-body"><h3>Lara Tavares</h3><span class="tcard-role">Restaurant Manager</span><p>Lara's warmth and precision are the invisible backbone of every evening at Cham. With 8 years at the restaurant, she ensures every guest feels not just welcomed — but truly seen.</p><div class="tcard-spec">&#127775; Guest experience &amp; events</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="tl-section">
+    <div style="text-align:center;">
+      <span class="script-label" style="display:block;text-align:center;font-size:1.8rem;">A Decade of Growth</span>
+      <span class="section-tag" style="justify-content:center;">Our Journey</span>
+      <h2 class="section-title reveal" style="text-align:center;">12 Years on <em>R. das Salinas</em></h2>
+      <div class="champ-bar center"></div>
+      <p class="section-subtitle" style="margin:0 auto;text-align:center;">From a small terrace dining room to Santa Maria's most loved restaurant.</p>
+    </div>
+    <div class="tl-grid">
+      <div class="tl-item">
+        <div class="tl-left reveal-left"><div class="tl-year">2013 — The Beginning</div><div class="tl-title">Cham Opens on R. das Salinas</div><p class="tl-text">With 10 tables, a terrace and a menu born entirely from Sal's ingredients, Cham opens its doors. Within three weeks, every table is reserved every evening.</p></div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div></div>
+      </div>
+      <div class="tl-item">
+        <div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div class="tl-right reveal-right"><div class="tl-year">2015 — First Recognition</div><div class="tl-title">Named Best Restaurant on Sal Island</div><p class="tl-text">Cape Verde's leading hospitality guide names Cham the finest dining destination on Sal. The word is out.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left reveal-left"><div class="tl-year">2017 — Expansion</div><div class="tl-title">Ocean Terrace &amp; Private Dining Added</div><p class="tl-text">We expand to include a stunning private terrace and dedicated private dining room for up to 30 guests — the perfect venue for Santa Maria's most special occasions.</p></div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div></div>
+      </div>
+      <div class="tl-item">
+        <div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div class="tl-right reveal-right"><div class="tl-year">2019 — Menu Evolution</div><div class="tl-title">Seasonal Tasting Menu Launches</div><p class="tl-text">Cham introduces a rotating seasonal tasting menu celebrating Sal's ingredients at their peak. Our most celebrated offering is born.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left reveal-left"><div class="tl-year">2022 — Community</div><div class="tl-title">Cape Verde Fishermen Partnership</div><p class="tl-text">Every piece of seafood on our menu is now purchased directly from Sal island's artisan fishermen at fair prices, every single day.</p></div>
+        <div class="tl-dot-wrap"><div class="tl-dot amber"></div></div>
+        <div></div>
+      </div>
+      <div class="tl-item">
+        <div></div>
+        <div class="tl-dot-wrap"><div class="tl-dot amber"></div></div>
+        <div class="tl-right reveal-right"><div class="tl-year" style="color:var(--amber-light);">2025 — Today</div><div class="tl-title">Santa Maria's Most Beloved Restaurant</div><p class="tl-text">12 years on R. das Salinas. Over 6,000 guests, a team of 12 dedicated people and a menu that never stops evolving. The best chapter is still being written.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMISE -->
+  <section class="promise-section">
+    <div class="promise-img-wrap reveal-left">
+      <img class="promise-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Cham plate" />
+    </div>
+    <div class="reveal-right">
+      <span class="script-label">Our Guarantee to You</span>
+      <span class="section-tag">The Cham Promise</span>
+      <h2 class="section-title">What You Can Always <em>Expect</em></h2>
+      <div class="champ-bar"></div>
+      <p class="section-subtitle">Every visit to Cham comes with the same guarantee. No exceptions, no compromises.</p>
+      <div class="promise-list">
+        <div class="pi-item"><div class="pi-check">&#10003;</div><div><h4>Caught That Morning</h4><p>Every piece of seafood on your plate was in the Atlantic that same morning. Never frozen. Never compromised.</p></div></div>
+        <div class="pi-item"><div class="pi-check">&#10003;</div><div><h4>Cooked to Order, Every Time</h4><p>We do not pre-cook or take shortcuts. Every dish is made fresh when you order it — no matter how busy we are.</p></div></div>
+        <div class="pi-item"><div class="pi-check">&#10003;</div><div><h4>Service That Feels Personal</h4><p>Our team knows every dish, every wine and every guest. We will always make your evening feel uniquely yours.</p></div></div>
+        <div class="pi-item"><div class="pi-check">&#10003;</div><div><h4>If It's Not Right, We Make It Right</h4><p>We are proud but never complacent. Tell us and we will do whatever it takes to make your experience perfect.</p></div></div>
+      </div>
+      <a href="reservation.html" class="btn-champ" style="margin-top:2.5rem;">&#128197;&nbsp; Reserve Your Table</a>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section class="awards-section">
+    <span class="script-label" style="display:block;text-align:center;font-size:1.8rem;">Recognition</span>
+    <span class="section-tag" style="justify-content:center;">Proud to be Honoured</span>
+    <h2 class="section-title reveal" style="text-align:center;">Awards &amp; <em>Recognition</em></h2>
+    <div class="champ-bar center"></div>
+    <div class="awards-flex stagger">
+      <div class="award-tile"><span class="at-ico">&#127942;</span><h4>Best Restaurant</h4><p>Sal Island 2022–24</p></div>
+      <div class="award-tile"><span class="at-ico">&#127843;</span><h4>Best Seafood</h4><p>Cape Verde 2023</p></div>
+      <div class="award-tile"><span class="at-ico">&#11088;</span><h4>Top Rated</h4><p>TripAdvisor 2020–24</p></div>
+      <div class="award-tile"><span class="at-ico">&#127869;</span><h4>Chef of the Year</h4><p>Santa Maria 2021</p></div>
+      <div class="award-tile"><span class="at-ico">&#127807;</span><h4>Sustainable Kitchen</h4><p>Cape Verde 2023</p></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="cta-banner-content reveal">
+      <span class="script-label" style="display:flex;justify-content:center;font-size:1.8rem;margin-bottom:0.5rem;color:var(--champ-pale);">Come and Taste It</span>
+      <h2>Stories Are Good.<br><em>Dining</em> is Better.</h2>
+      <p>The real Cham experience is on the plate, on the terrace and in the warmth of our team. Come and discover it for yourself.</p>
+      <div style="display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;">
+        <a href="reservation.html" class="btn-champ" style="background:var(--white);color:var(--amber);border-color:var(--white);">&#128197;&nbsp; Reserve a Table</a>
+        <a href="contact.html" class="btn-outline-light">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="f-logo">CHAM</span>
+        <span class="f-script">Santa Maria, Cape Verde</span>
+        <p>A celebration of Cape Verde's finest flavours — where the ocean, the land and the warmth of our people come together on every plate.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="social-link" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://wa.me/2389139848" class="social-link" aria-label="WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Our Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="reservation.html">Reservations</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <ul>
+          <li><a style="color:var(--text-light);font-weight:400;">Every Day</a></li>
+          <li><a style="color:var(--text-dim);font-size:0.82rem;font-weight:300;">12:00 – 23:00</a></li>
+          <li style="margin-top:1rem;"><a style="color:var(--champ);font-size:0.78rem;">Open 7 Days a Week</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item"><span class="icon">&#128205;</span><span>R. das Salinas,<br>Santa Maria 4111, Cape Verde</span></div>
+        <div class="footer-contact-item"><span class="icon">&#128222;</span><a href="tel:+2389139848">+238 913 9848</a></div>
+        <div class="footer-contact-item"><span class="icon">&#9993;</span><a href="mailto:info@chamrestaurant.cv">info@chamrestaurant.cv</a></div>
+        <div style="margin-top:2rem;"><a href="reservation.html" class="btn-champ" style="font-size:0.68rem;padding:0.8rem 1.5rem;">Book a Table</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 <span>Cham Restaurant</span> &nbsp;&middot;&nbsp; R. das Salinas, Santa Maria, Cape Verde &nbsp;&middot;&nbsp; All Rights Reserved.</p>
+      <p>Crafted with <span>&#9829;</span> for coastal dining</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const ahfBg = document.getElementById('ahf-bg');
+    if (ahfBg) setTimeout(() => ahfBg.classList.add('loaded'), 120);
+  </script>
+</body>
+</html>

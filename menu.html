@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cham Restaurant Menu — Fresh Atlantic seafood, premium meats, handmade pasta and indulgent desserts. Santa Maria, Cape Verde." />
+  <meta name="keywords" content="Cham restaurant menu, Santa Maria restaurant food, Cape Verde seafood menu, Sal island dining" />
+  <meta name="author" content="Cham Restaurant" />
+  <title>Menu | Cham Restaurant · Santa Maria, Cape Verde</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>" />
+  <style>
+    .menu-intro {
+      background: var(--navy-mid);
+      padding: 4rem 8% 5rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(212,168,75,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-intro::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,98,26,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .menu-quote {
+      max-width: 640px;
+      margin: 1.5rem auto 0;
+      font-family: var(--font-display);
+      font-size: clamp(1rem,1.8vw,1.25rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.7;
+      letter-spacing: 0.5px;
+      border-left: 2px solid var(--champ);
+      border-right: 2px solid var(--champ);
+      padding: 1.2rem 2.5rem;
+    }
+    .allergen-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 2.5rem auto 0;
+      padding: 1.2rem 2rem;
+      background: rgba(212,168,75,0.04);
+      border: 1px solid rgba(212,168,75,0.1);
+      border-radius: var(--radius-md);
+      max-width: 700px;
+    }
+    .allergen-strip span {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      letter-spacing: 0.5px;
+    }
+    .allergen-strip span b { color: var(--champ); font-weight: 700; }
+    .cat-head {
+      padding: 5rem 8% 2rem;
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5rem;
+    }
+    .cat-head-text { flex-shrink: 0; }
+    .cat-big-num {
+      font-family: var(--font-display);
+      font-size: 6rem;
+      font-weight: 900;
+      color: rgba(212,168,75,0.1);
+      line-height: 1;
+      display: block;
+      margin-bottom: -1.8rem;
+    }
+    .cat-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem,2.8vw,2.4rem);
+      font-weight: 900;
+      color: var(--cream);
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 1;
+    }
+    .cat-line {
+      flex: 1; height: 1px;
+      background: rgba(212,168,75,0.1);
+      margin-bottom: 0.4rem;
+    }
+    .cat-icon-badge {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      opacity: 0.55;
+      margin-bottom: 0.2rem;
+    }
+    .menu-items-wrap { padding: 0 8% 1rem; }
+    .menu-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px,1fr));
+      gap: 1.2rem;
+    }
+    .menu-card-premium {
+      background: var(--navy-card);
+      border: 1px solid rgba(212,168,75,0.07);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      transition: var(--transition);
+      position: relative;
+    }
+    .menu-card-premium:hover {
+      border-color: var(--champ-border);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+      transform: translateY(-4px);
+    }
+    .menu-card-premium::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--champ), var(--amber));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .menu-card-premium:hover::before { opacity: 1; }
+    .mcp-img-wrap { overflow: hidden; position: relative; }
+    .mcp-img {
+      width: 115px; height: 100%;
+      min-height: 130px;
+      object-fit: cover;
+      filter: brightness(0.78) saturate(0.85);
+      transition: filter 0.5s ease, transform 0.5s ease;
+    }
+    .menu-card-premium:hover .mcp-img {
+      filter: brightness(0.92) saturate(1);
+      transform: scale(1.06);
+    }
+    .mcp-body {
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mcp-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .mcp-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.25;
+      letter-spacing: 0.3px;
+    }
+    .mcp-price {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--champ);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mcp-desc {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+      font-weight: 300;
+      margin-bottom: 0.7rem;
+      font-style: italic;
+    }
+    .mcp-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .mcp-tag {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.22rem 0.6rem;
+      border-radius: 50px;
+    }
+    .tag-sig   { background: var(--champ-glow); color: var(--champ); border: 1px solid var(--champ-border); }
+    .tag-new   { background: var(--amber-glow); color: var(--amber-light); border: 1px solid rgba(200,98,26,0.3); }
+    .tag-veg   { background: rgba(80,190,80,0.1); color: #7dd17d; border: 1px solid rgba(80,190,80,0.25); }
+    .tag-gf    { background: rgba(180,140,60,0.1); color: #c9a84c; border: 1px solid rgba(180,140,60,0.25); }
+    .tag-spicy { background: rgba(220,60,60,0.1); color: #e07070; border: 1px solid rgba(220,60,60,0.25); }
+    .tag-prem  { background: rgba(180,100,255,0.1); color: #c088ff; border: 1px solid rgba(180,100,255,0.25); }
+    .drinks-wrap { padding: 0 8% 1rem; }
+    .drinks-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+      gap: 0.7rem;
+    }
+    .drink-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.4rem;
+      background: var(--navy-card);
+      border: 1px solid rgba(212,168,75,0.06);
+      border-radius: var(--radius-md);
+      transition: var(--transition-fast);
+    }
+    .drink-line:hover { border-color: var(--champ-border); background: var(--navy-hover); }
+    .dl-info .dl-name { font-size: 0.9rem; color: var(--text-light); font-weight: 500; }
+    .dl-info .dl-detail { font-size: 0.72rem; color: var(--text-dim); font-weight: 300; font-style: italic; margin-top: 0.1rem; }
+    .dl-price { font-family: var(--font-display); font-size: 1.1rem; font-weight: 900; color: var(--champ); flex-shrink: 0; margin-left: 1rem; }
+    .menu-reserve-cta {
+      margin: 3rem 8% 6rem;
+      background: var(--navy-mid);
+      border: 1px solid var(--champ-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .mrc-img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; display: block; filter: brightness(0.7); }
+    .mrc-content {
+      padding: 4rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+    }
+    .mrc-content::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at right, rgba(200,98,26,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .mrc-content h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem,2.5vw,2.2rem);
+      font-weight: 900;
+      color: var(--cream);
+      letter-spacing: 0.5px;
+      position: relative;
+    }
+    .mrc-content h3 em { color: var(--champ); font-style: italic; font-weight: 400; }
+    .mrc-content p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.8; font-weight: 300; max-width: 380px; position: relative; }
+    .mrc-actions { display: flex; gap: 1rem; flex-wrap: wrap; position: relative; }
+    @media(max-width:1024px){
+      .cat-head{padding:4rem 6% 1.5rem;}
+      .menu-items-wrap{padding:0 6% 1rem;}
+      .drinks-wrap{padding:0 6% 1rem;}
+      .menu-reserve-cta{margin:2rem 6% 4rem;}
+    }
+    @media(max-width:768px){
+      .menu-intro{padding:3rem 5% 4rem;}
+      .menu-quote{padding:1rem 1.5rem;}
+      .cat-head{padding:3rem 5% 1.5rem;flex-wrap:wrap;}
+      .menu-items-wrap{padding:0 5% 1rem;}
+      .menu-cards-grid{grid-template-columns:1fr;}
+      .menu-card-premium{grid-template-columns:90px 1fr;}
+      .mcp-img{width:90px;}
+      .drinks-wrap{padding:0 5% 1rem;}
+      .drinks-two-col{grid-template-columns:1fr;}
+      .menu-reserve-cta{grid-template-columns:1fr;margin:2rem 5% 3rem;}
+      .mrc-img{min-height:220px;}
+      .mrc-content{padding:2.5rem 2rem;}
+      .allergen-strip{gap:1rem;}
+    }
+    @media(max-width:480px){
+      .menu-card-premium{grid-template-columns:80px 1fr;}
+      .mcp-img{width:80px;min-height:110px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== LOADER ========== -->
+  <div class="loader" id="loader">
+    <div class="loader-brand">
+      <span class="name">CHAM</span>
+      <span class="tagline">Our Menu</span>
+    </div>
+    <div class="loader-track"><div class="loader-fill"></div></div>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-main">CHAM</span>
+      <span class="logo-accent">Santa Maria, Cape Verde</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="reservation.html">Reservations</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="reservation.html" class="nav-reserve">Book a Table</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="about.html">About</a>
+    <a href="reservation.html">Reservations</a>
+    <a href="contact.html">Contact</a>
+    <a href="reservation.html" class="btn-champ" style="margin-top:1.5rem;">Book a Table</a>
+  </div>
+
+  <!-- ========== PAGE HERO ========== -->
+  <section class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1920&q=85');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="script-label" style="display:block;text-align:center;font-size:2rem;margin-bottom:0.3rem;">A Culinary Journey</span>
+      <h1>Our <em style="color:var(--champ);font-style:italic;">Menu</em></h1>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a><span>&#8250;</span><span>Menu</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INTRO ========== -->
+  <div class="menu-intro">
+    <span class="script-label">Crafted Daily with Passion</span>
+    <span class="section-tag" style="justify-content:center;">Cham Restaurant</span>
+    <h2 class="section-title" style="font-size:clamp(1.8rem,3vw,2.6rem);position:relative;">
+      Fresh, Bold, <em>Soulful</em>
+    </h2>
+    <p class="menu-quote">
+      "Every dish on our menu is a love letter to Cape Verde — its ocean, its land
+      and the incredible people who call this island home. We cook from the heart
+      and we never compromise."
+      <br><br>
+      <strong style="color:var(--text-light);font-weight:600;font-style:normal;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;">— Head Chef, Cham Restaurant</strong>
+    </p>
+    <div class="menu-filter" style="margin-top:2.5rem;">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="starters">Starters</button>
+      <button class="filter-btn" data-filter="seafood">Seafood</button>
+      <button class="filter-btn" data-filter="mains">Mains</button>
+      <button class="filter-btn" data-filter="pasta">Pasta</button>
+      <button class="filter-btn" data-filter="desserts">Desserts</button>
+      <button class="filter-btn" data-filter="drinks">Drinks</button>
+    </div>
+    <div class="allergen-strip">
+      <span><b>✦ SIG</b> Signature</span>
+      <span><b>GF</b> Gluten Free</span>
+      <span><b style="color:#7dd17d;">V</b> Vegetarian</span>
+      <span><b style="color:var(--amber-light);">NEW</b> New Dish</span>
+      <span><b style="color:#e07070;">&#128293;</b> Spicy</span>
+      <span><b style="color:#c088ff;">P</b> Premium</span>
+    </div>
+  </div>
+
+  <!-- ========== STARTERS ========== -->
+  <div class="menu-category" data-category="starters">
+    <div class="cat-head reveal">
+      <div class="cat-head-text">
+        <span class="cat-big-num">01</span>
+        <span class="cat-title">Starters &amp; Small Plates</span>
+      </div>
+      <div class="cat-line"></div>
+      <span class="cat-icon-badge">&#127859;</span>
+    </div>
+    <div class="menu-items-wrap">
+      <div class="menu-cards-grid stagger">
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=300&q=80" alt="Burrata" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Burrata &amp; Heritage Tomato</span><span class="mcp-price">$16</span></div>
+            <p class="mcp-desc">Creamy fresh burrata, Cape Verde heritage tomatoes, aged balsamic, fresh basil and fleur de sel.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-veg">V</span><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-sig">✦ Signature</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1631452180539-96aca7d48617?w=300&q=80" alt="Tuna Tartare" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Atlantic Tuna Tartare</span><span class="mcp-price">$22</span></div>
+            <p class="mcp-desc">Hand-diced line-caught tuna, avocado cream, ponzu citrus, sesame tuille and micro herbs.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-sig">✦ Signature</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1609167830220-7164aa360951?w=300&q=80" alt="Arancini" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Saffron &amp; Truffle Arancini</span><span class="mcp-price">$14</span></div>
+            <p class="mcp-desc">Golden saffron risotto balls, black truffle and mozzarella filling, truffle aioli and parmesan.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-veg">V</span><span class="mcp-tag tag-new">NEW</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1534482421-64566f976cfa?w=300&q=80" alt="Bisque" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Cham Seafood Bisque</span><span class="mcp-price">$18</span></div>
+            <p class="mcp-desc">Rich Cape Verde lobster and prawn bisque, cognac cream, chive oil and toasted crostini.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-sig">✦ Signature</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1551248429-40975aa4de74?w=300&q=80" alt="Scallops" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Pan-Seared Scallops</span><span class="mcp-price">$28</span></div>
+            <p class="mcp-desc">Hand-dived scallops, cauliflower purée, crispy pancetta, golden raisin and curry oil.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-prem">P Premium</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=300&q=80" alt="Calamari" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Crispy Calamari Fritti</span><span class="mcp-price">$16</span></div>
+            <p class="mcp-desc">Tender Atlantic squid, seasoned golden batter, lemon aioli, chilli jam and fresh parsley.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-spicy">&#128293; Mild</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SEAFOOD ========== -->
+  <div class="menu-category" data-category="seafood">
+    <div class="cat-head reveal">
+      <div class="cat-head-text"><span class="cat-big-num">02</span><span class="cat-title">Ocean &amp; Seafood</span></div>
+      <div class="cat-line"></div>
+      <span class="cat-icon-badge">&#127843;</span>
+    </div>
+    <div class="menu-items-wrap">
+      <div class="menu-cards-grid stagger">
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1519984388953-d2406bc725e1?w=300&q=80" alt="Lobster" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Grilled Cape Verde Lobster</span><span class="mcp-price">$72</span></div>
+            <p class="mcp-desc">Freshly caught local lobster, chargrilled over open flame, lemon herb butter, saffron potatoes.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-sig">✦ Signature</span><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-prem">P</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=300&q=80" alt="Sea Bass" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Atlantic Sea Bass</span><span class="mcp-price">$34</span></div>
+            <p class="mcp-desc">Line-caught, grilled skin-on, capers, roasted cherry tomatoes, saffron cream and fresh dill.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-sig">✦ Signature</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1559742811-822873691df8?w=300&q=80" alt="Prawns" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Tiger Prawn Skewers</span><span class="mcp-price">$32</span></div>
+            <p class="mcp-desc">Chargrilled tiger prawns, garlic and chilli butter, smoked paprika and fresh squeezed lemon.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-spicy">&#128293; Mild</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=300&q=80" alt="Salmon" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Miso-Glazed Salmon</span><span class="mcp-price">$36</span></div>
+            <p class="mcp-desc">Atlantic salmon, white miso glaze, edamame purée, ponzu dressing and crispy shallots.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-new">NEW</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1519984388953-d2406bc725e1?w=300&q=80" alt="Platter" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Cham Seafood Platter (for 2)</span><span class="mcp-price">$95</span></div>
+            <p class="mcp-desc">Lobster, tiger prawns, mussels, clams and sea bass fillet with sides and house sauces.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-prem">P Premium</span><span class="mcp-tag tag-sig">✦ Signature</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=300&q=80" alt="Catch of the Day" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Catch of the Day</span><span class="mcp-price">Market</span></div>
+            <p class="mcp-desc">The finest fish from our local fishermen that morning — ask your server for today's selection.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-sig">✦ Daily Special</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAINS ========== -->
+  <div class="menu-category" data-category="mains">
+    <div class="cat-head reveal">
+      <div class="cat-head-text"><span class="cat-big-num">03</span><span class="cat-title">Mains &amp; Grills</span></div>
+      <div class="cat-line"></div>
+      <span class="cat-icon-badge">&#127830;</span>
+    </div>
+    <div class="menu-items-wrap">
+      <div class="menu-cards-grid stagger">
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=300&q=80" alt="Ribeye" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Dry-Aged Ribeye (300g)</span><span class="mcp-price">$52</span></div>
+            <p class="mcp-desc">28-day dry-aged Angus ribeye, bone marrow butter, truffle fries, chimichurri and roasted garlic.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-sig">✦ Signature</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1558030006-450675393462?w=300&q=80" alt="Lamb Rack" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Herb-Crusted Lamb Rack</span><span class="mcp-price">$48</span></div>
+            <p class="mcp-desc">Rosemary and garlic crusted rack of lamb, red wine jus, dauphinoise potato and green beans.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-prem">P Premium</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=300&q=80" alt="Chicken" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Spatchcock Poussin</span><span class="mcp-price">$34</span></div>
+            <p class="mcp-desc">Baby chicken, preserved lemon marinade, garlic confit, roasted veg and herb jus.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-new">NEW</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=300&q=80" alt="Wellington" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Wild Mushroom Wellington</span><span class="mcp-price">$34</span></div>
+            <p class="mcp-desc">Porcini and chestnut duxelles in golden puff pastry, truffle jus and celeriac mash.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-veg">V</span><span class="mcp-tag tag-sig">✦ Signature</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PASTA ========== -->
+  <div class="menu-category" data-category="pasta">
+    <div class="cat-head reveal">
+      <div class="cat-head-text"><span class="cat-big-num">04</span><span class="cat-title">Pasta &amp; Risotto</span></div>
+      <div class="cat-line"></div>
+      <span class="cat-icon-badge">&#127837;</span>
+    </div>
+    <div class="menu-items-wrap">
+      <div class="menu-cards-grid stagger">
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1473093226555-0465b3b98781?w=300&q=80" alt="Truffle Pasta" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Black Truffle Pappardelle</span><span class="mcp-price">$38</span></div>
+            <p class="mcp-desc">Hand-rolled egg pappardelle, Périgord black truffle, aged parmesan and unsalted truffle butter.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-sig">✦ Signature</span><span class="mcp-tag tag-veg">V</span><span class="mcp-tag tag-prem">P</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?w=300&q=80" alt="Carbonara" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Spaghetti Carbonara</span><span class="mcp-price">$26</span></div>
+            <p class="mcp-desc">Traditional Roman recipe, guanciale, Pecorino Romano, egg yolk and coarse black pepper.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-sig">✦ Classic</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1595295333158-4742f28fbd85?w=300&q=80" alt="Risotto" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Cham Lobster Risotto</span><span class="mcp-price">$48</span></div>
+            <p class="mcp-desc">Carnaroli rice, Cape Verde lobster bisque, saffron, mascarpone, tarragon and caviar.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-sig">✦ Signature</span><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-prem">P</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=300&q=80" alt="Gnocchi" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Truffle Potato Gnocchi</span><span class="mcp-price">$28</span></div>
+            <p class="mcp-desc">Handmade gnocchi, truffle butter, toasted pine nuts, sage and aged Parmigiano-Reggiano.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-veg">V</span><span class="mcp-tag tag-gf">GF</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DESSERTS ========== -->
+  <div class="menu-category" data-category="desserts">
+    <div class="cat-head reveal">
+      <div class="cat-head-text"><span class="cat-big-num">05</span><span class="cat-title">Desserts &amp; Sweet Endings</span></div>
+      <div class="cat-line"></div>
+      <span class="cat-icon-badge">&#127856;</span>
+    </div>
+    <div class="menu-items-wrap">
+      <div class="menu-cards-grid stagger">
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=300&q=80" alt="Tiramisu" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Classic Tiramisu</span><span class="mcp-price">$14</span></div>
+            <p class="mcp-desc">Mascarpone cream, espresso-soaked savoiardi, Marsala wine and Valrhona cocoa dust.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-veg">V</span><span class="mcp-tag tag-sig">✦ Classic</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=300&q=80" alt="Panna Cotta" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Vanilla Panna Cotta</span><span class="mcp-price">$14</span></div>
+            <p class="mcp-desc">Madagascar vanilla bean cream, passion fruit coulis, salted caramel brittle and fresh mint.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-veg">V</span><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-sig">✦ Signature</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1515037893149-de7f840978e2?w=300&q=80" alt="Fondant" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Chocolate Lava Fondant</span><span class="mcp-price">$16</span></div>
+            <p class="mcp-desc">Warm Valrhona 72% dark chocolate, molten centre, vanilla ice cream and Maldon caramel.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-veg">V</span><span class="mcp-tag tag-prem">P</span></div>
+          </div>
+        </div>
+        <div class="menu-card-premium">
+          <div class="mcp-img-wrap"><img class="mcp-img" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300&q=80" alt="Gelato" /></div>
+          <div class="mcp-body">
+            <div><div class="mcp-top"><span class="mcp-name">Artisan Gelato (3 Scoops)</span><span class="mcp-price">$10</span></div>
+            <p class="mcp-desc">Daily made — pistachio, mango sorbet, stracciatella, passion fruit and more. Ask your server.</p></div>
+            <div class="mcp-tags"><span class="mcp-tag tag-veg">V</span><span class="mcp-tag tag-gf">GF</span><span class="mcp-tag tag-new">NEW</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DRINKS ========== -->
+  <div class="menu-category" data-category="drinks">
+    <div class="cat-head reveal">
+      <div class="cat-head-text"><span class="cat-big-num">06</span><span class="cat-title">Drinks &amp; Beverages</span></div>
+      <div class="cat-line"></div>
+      <span class="cat-icon-badge">&#127863;</span>
+    </div>
+    <p style="padding:0.5rem 8% 1.5rem;font-size:0.85rem;color:var(--text-dim);font-weight:300;font-style:italic;">
+      Wines, cocktails and refreshments carefully selected to complement your dining experience at Cham.
+    </p>
+    <div class="drinks-wrap stagger">
+      <div class="drinks-two-col">
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">House Red Wine</div><div class="dl-detail">Smooth Alentejo Tinto · Glass</div></div><span class="dl-price">$9</span></div>
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">House White Wine</div><div class="dl-detail">Crisp Vinho Verde · Glass</div></div><span class="dl-price">$9</span></div>
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">Barolo DOCG</div><div class="dl-detail">Piedmont, Italy · Bottle</div></div><span class="dl-price">$95</span></div>
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">Sauvignon Blanc</div><div class="dl-detail">Marlborough, NZ · Glass</div></div><span class="dl-price">$12</span></div>
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">Prosecco DOC</div><div class="dl-detail">Veneto, Italy · Glass</div></div><span class="dl-price">$11</span></div>
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">Champagne Moët &amp; Chandon</div><div class="dl-detail">Épernay, France · Bottle</div></div><span class="dl-price">$120</span></div>
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">Cham Sunset Cocktail</div><div class="dl-detail">Rum, passionfruit, mango, lime, ginger</div></div><span class="dl-price">$14</span></div>
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">Aperol Spritz</div><div class="dl-detail">Aperol, Prosecco, soda, orange</div></div><span class="dl-price">$12</span></div>
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">Caipirinha</div><div class="dl-detail">Cachaça, fresh lime, sugar — Cape Verde style</div></div><span class="dl-price">$12</span></div>
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">Old Fashioned</div><div class="dl-detail">Bourbon, Angostura bitters, demerara, orange</div></div><span class="dl-price">$16</span></div>
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">Fresh Mango Lemonade</div><div class="dl-detail">House-made, Sal island mango, mint</div></div><span class="dl-price">$6</span></div>
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">San Pellegrino</div><div class="dl-detail">Sparkling mineral water · 750ml</div></div><span class="dl-price">$5</span></div>
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">Espresso / Doppio</div><div class="dl-detail">Single origin Ethiopian roast</div></div><span class="dl-price">$4</span></div>
+        <div class="drink-line"><div class="dl-info"><div class="dl-name">Cape Verde Herbal Tea</div><div class="dl-detail">Local blend — hibiscus or lemongrass</div></div><span class="dl-price">$5</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== RESERVE CTA ========== -->
+  <div class="menu-reserve-cta reveal">
+    <img class="mrc-img" src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=900&q=80" alt="Cham dining table" />
+    <div class="mrc-content">
+      <span class="script-label" style="font-size:1.5rem;">Your Table Awaits</span>
+      <h3>Ready to <em>Dine</em> with Us?</h3>
+      <p>Reserve your table at Cham and experience every dish fresh from our kitchen. Walk-ins always welcome — reservations recommended for evenings.</p>
+      <div class="mrc-actions">
+        <a href="reservation.html" class="btn-champ">&#128197;&nbsp; Book a Table</a>
+        <a href="contact.html" class="btn-outline-champ">Contact Us</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="f-logo">CHAM</span>
+        <span class="f-script">Santa Maria, Cape Verde</span>
+        <p>A celebration of Cape Verde's finest flavours — where the ocean, the land and the warmth of our people come together on every single plate.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="social-link" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="https://wa.me/2389139848" class="social-link" aria-label="WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Our Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="reservation.html">Reservations</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <ul>
+          <li><a style="color:var(--text-light);font-weight:400;">Every Day</a></li>
+          <li><a style="color:var(--text-dim);font-size:0.82rem;font-weight:300;">12:00 – 23:00</a></li>
+          <li style="margin-top:1rem;"><a style="color:var(--champ);font-size:0.78rem;">Open 7 Days a Week</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item"><span class="icon">&#128205;</span><span>R. das Salinas,<br>Santa Maria 4111, Cape Verde</span></div>
+        <div class="footer-contact-item"><span class="icon">&#128222;</span><a href="tel:+2389139848">+238 913 9848</a></div>
+        <div class="footer-contact-item"><span class="icon">&#9993;</span><a href="mailto:info@chamrestaurant.cv">info@chamrestaurant.cv</a></div>
+        <div style="margin-top:2rem;">
+          <a href="reservation.html" class="btn-champ" style="font-size:0.68rem;padding:0.8rem 1.5rem;">Book a Table</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 <span>Cham Restaurant</span> &nbsp;&middot;&nbsp; R. das Salinas, Santa Maria, Cape Verde &nbsp;&middot;&nbsp; All Rights Reserved.</p>
+      <p>Crafted with <span>&#9829;</span> for coastal dining</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
